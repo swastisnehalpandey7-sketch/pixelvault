@@ -16,7 +16,8 @@ COPY package.json package-lock.json* ./
 RUN npm install --legacy-peer-deps
 
 COPY . .
-RUN npm run build
+# Frontend source is not in this repo; the finished build lives in dist/.
+RUN test -f dist/index.html
 
 
 # ---------- runtime ----------
@@ -41,7 +42,7 @@ RUN npm install --omit=dev --legacy-peer-deps \
 COPY --from=build /app/dist ./dist
 COPY server ./server
 COPY scripts ./scripts
-COPY tsconfig.json vite.config.ts index.html ./
+COPY tsconfig.json vite.config.ts ./
 
 # The database lives on a volume so a redeploy does not lose orders or keys.
 RUN mkdir -p /app/data && chown -R node:node /app
