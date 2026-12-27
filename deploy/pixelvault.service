@@ -1,0 +1,54 @@
+# PixelVault production service.
+#
+#   sudo cp deploy/pixelvault.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now pixelvault
+#
+# Secrets belong in /etc/pixelvault/env, not here. See deploy/README-deploy.md.
+
+[Unit]
+Description=PixelVault store API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pixelvault
+Group=pixelvault
+WorkingDirectory=/opt/pixelvault
+
+EnvironmentFile=/etc/pixelvault/env
+Environment=NODE_ENV=production
+Environment=PORT=8787
+Environment=DATA_DIR=/opt/pixelvault/data
+
+ExecStart=/usr/bin/node --import tsx server/index.ts
+
+Restart=always
+RestartSec=5
+StartLimitBurst=5
+StartLimitIntervalSec=60
+
+# Hardening: the process reads its own code and writes only the database.
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ReadWritePaths=/opt/pixelvault/data
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=pixelvault
+
+[Install]
+WantedBy=multi-user.target

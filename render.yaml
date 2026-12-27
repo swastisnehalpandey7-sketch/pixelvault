@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: pixelvault-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    region: singapore
+    healthCheckPath: /api/health
+    disk:
+      name: pixelvault-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /app/data
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: STOREFRONT_URL
+        value: https://pixelvault-eight.vercel.app
+      - key: GOOGLE_REDIRECT_URI
+        value: https://pixelvault-eight.vercel.app/api/auth/google/callback
+      - key: CORS_ORIGINS
+        value: https://pixelvault-eight.vercel.app
+      - key: WELCOME_CREDIT_PAISE
+        value: "200000"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DOWNLOAD_TOKEN_SECRET
+        generateValue: true
+      - key: ADMIN_NAME
+        value: Store Administrator
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_RECOVERY_CODE
+        sync: false
