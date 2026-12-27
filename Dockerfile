@@ -35,9 +35,10 @@ ENV NODE_ENV=production \
 WORKDIR /app
 
 COPY package.json package-lock.json* ./
-# Production deps only — no esbuild/typescript in the final image.
-RUN npm install --omit=dev --legacy-peer-deps \
- && npm cache clean --force
+# Reuse the build stage's installed modules (better-sqlite3 is compiled
+# there; the slim runtime image has no Python/toolchain to rebuild it).
+COPY --from=build /app/node_modules ./node_modules
+RUN npm prune --omit=dev --legacy-peer-deps
 
 COPY --from=build /app/dist ./dist
 COPY server ./server
