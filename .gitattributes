@@ -1,0 +1,2 @@
+# Keep shell scripts with LF endings; a CRLF shebang is not executable.
+*.sh text eol=lf

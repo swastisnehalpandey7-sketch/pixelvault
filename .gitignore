@@ -1,0 +1,14 @@
+node_modules/
+data/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Backups live next to the database and must never be committed.
+data/backups/
+data/*.pre-restore.*
+.vercel
