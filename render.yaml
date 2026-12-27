@@ -21,11 +21,11 @@ services:
       - key: TRUST_PROXY
         value: "true"
       - key: STOREFRONT_URL
-        value: https://pixelvault-eight.vercel.app
+        value: https://pixelvault-pink.vercel.app
       - key: GOOGLE_REDIRECT_URI
-        value: https://pixelvault-eight.vercel.app/api/auth/google/callback
+        value: https://pixelvault-pink.vercel.app/api/auth/google/callback
       - key: CORS_ORIGINS
-        value: https://pixelvault-eight.vercel.app
+        value: https://pixelvault-pink.vercel.app
       - key: WELCOME_CREDIT_PAISE
         value: "200000"
       - key: JWT_SECRET
